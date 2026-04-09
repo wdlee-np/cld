@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔧 어드민 - 주사위 이벤트</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- 로그인 섹션 -->
+  <div class="login-container" id="login-section">
+    <div class="login-card">
+      <h1>🔧 관리자 로그인</h1>
+
+      <div class="form-group">
+        <label for="admin-id">아이디</label>
+        <input type="text" id="admin-id" placeholder="아이디를 입력하세요">
+      </div>
+
+      <div class="form-group">
+        <label for="admin-pw">비밀번호</label>
+        <input type="password" id="admin-pw" placeholder="비밀번호를 입력하세요">
+      </div>
+
+      <button class="login-btn" id="login-btn">로그인</button>
+
+      <div class="error-message" id="login-error">아이디 또는 비밀번호가 올바르지 않습니다.</div>
+    </div>
+  </div>
+
+  <!-- 어드민 대시보드 (로그인 후 표시) -->
+  <div class="admin-container" id="dashboard-section" style="display:none;">
+
+    <!-- 헤더 -->
+    <div class="admin-header">
+      <h1>🔧 이벤트 관리자</h1>
+      <button class="logout-btn" id="logout-btn">로그아웃</button>
+    </div>
+
+    <!-- 경품 관리 -->
+    <div class="admin-card">
+      <h2>🏆 경품 관리</h2>
+
+      <table class="prize-table">
+        <thead>
+          <tr>
+            <th>등급</th>
+            <th>경품명</th>
+            <th>수량</th>
+          </tr>
+        </thead>
+        <tbody id="prize-tbody">
+          <!-- JS에서 동적 생성 -->
+        </tbody>
+      </table>
+
+      <button class="save-prizes-btn" id="save-prizes-btn">💾 저장</button>
+      <div class="success-message" id="prize-success">경품 정보가 저장되었습니다.</div>
+      <div class="error-message" id="prize-error">저장 중 오류가 발생했습니다.</div>
+    </div>
+
+    <!-- 당첨자 목록 -->
+    <div class="admin-card">
+      <h2>🎉 당첨자 목록</h2>
+
+      <div class="winners-table-wrap">
+        <table class="winners-table">
+          <thead>
+            <tr>
+              <th>당첨 일시</th>
+              <th>이름</th>
+              <th>연락처</th>
+              <th>등급</th>
+              <th>경품명</th>
+            </tr>
+          </thead>
+          <tbody id="winners-tbody">
+            <!-- JS에서 동적 생성 -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-message" id="winners-empty" style="display:none;">당첨자가 없습니다.</div>
+
+      <a class="download-btn" id="download-btn" href="/api/admin/winners/download">
+        📥 CSV 다운로드
+      </a>
+    </div>
+
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

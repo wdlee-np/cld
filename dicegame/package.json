@@ -1,0 +1,20 @@
+{
+  "name": "dicegame",
+  "version": "1.0.0",
+  "description": "주사위 게임 이벤트 플랫폼",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "csv-parser": "^3.0.0",
+    "csv-writer": "^1.6.0",
+    "express": "^4.18.0",
+    "express-session": "^1.17.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "typescript": "^6.0.2"
+  }
+}

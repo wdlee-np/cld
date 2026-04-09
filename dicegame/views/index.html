@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎲 주사위 이벤트</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="game-header">
+    <h1>🎲 주사위 이벤트</h1>
+    <p>숫자를 맞추고 연속으로 적중하면 더 좋은 경품!</p>
+  </header>
+
+  <!-- 연속 적중 현황 -->
+  <div class="streak-display">
+    <div>현재 연속 적중: <span class="streak-count" id="streak-count">0</span>회</div>
+    <div class="streak-badges">
+      <div class="streak-badge" id="badge-1" title="3등 (1회 적중)">1</div>
+      <div class="streak-badge" id="badge-2" title="2등 (2회 연속)">2</div>
+      <div class="streak-badge" id="badge-3" title="1등 (3회 연속)">3</div>
+    </div>
+  </div>
+
+  <!-- 게임 컨테이너 -->
+  <div class="game-container">
+
+    <!-- 숫자 선택 -->
+    <div class="number-select-section">
+      <label>1~6 사이 숫자를 선택하세요</label>
+      <div class="number-buttons">
+        <button class="number-btn" data-number="1">1</button>
+        <button class="number-btn" data-number="2">2</button>
+        <button class="number-btn" data-number="3">3</button>
+        <button class="number-btn" data-number="4">4</button>
+        <button class="number-btn" data-number="5">5</button>
+        <button class="number-btn" data-number="6">6</button>
+      </div>
+    </div>
+
+    <!-- 주사위 표시 -->
+    <div class="dice-section">
+      <div class="dice-container" id="dice-container">
+        <div class="dice-face" id="dice-face">
+          <!-- JS에서 pip 동적 생성 -->
+          <div class="dice-pips dice-1" id="dice-pips">
+            <div class="pip"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dice-label" id="dice-label">숫자를 선택하고 던지세요!</div>
+    </div>
+
+    <!-- 던지기 버튼 -->
+    <button class="roll-btn" id="roll-btn" disabled>🎲 주사위 던지기</button>
+
+    <!-- 결과 영역 -->
+    <div class="result-area" id="result-area">
+
+      <!-- 적중 결과 -->
+      <div class="win-result" id="win-result" style="display:none;">
+        <div class="win-title">🎉 적중!</div>
+        <div class="result-compare">
+          <span class="num-selected" id="win-selected"></span>
+          <span class="vs">선택 = 결과</span>
+          <span class="num-result" id="win-result-num"></span>
+        </div>
+        <div class="win-grade" id="win-grade"></div>
+        <div class="win-prize" id="win-prize"></div>
+      </div>
+
+      <!-- 실패 결과 -->
+      <div class="lose-result" id="lose-result" style="display:none;">
+        <div class="lose-title">😅 아쉽네요!</div>
+        <div class="result-compare">
+          <span class="num-selected" id="lose-selected"></span>
+          <span class="vs">선택 ≠ 결과</span>
+          <span class="num-result" id="lose-result-num"></span>
+        </div>
+        <div class="lose-numbers">연속 당첨 횟수가 초기화되었습니다.</div>
+      </div>
+
+      <!-- 경품 소진 결과 -->
+      <div class="out-of-stock-result" id="out-result" style="display:none;">
+        <div class="out-title">😭 경품 소진!</div>
+        <div class="result-compare">
+          <span class="num-selected" id="out-selected"></span>
+          <span class="vs">선택 = 결과</span>
+          <span class="num-result" id="out-result-num"></span>
+        </div>
+        <p style="color:#a0a0c0; font-size:0.9rem;">적중했지만 해당 등급 경품이 소진되었습니다.</p>
+      </div>
+
+    </div>
+
+    <!-- 개인정보 입력 폼 (당첨 시만 노출) -->
+    <form class="claim-form" id="claim-form">
+      <h3>🎁 경품 수령 정보 입력</h3>
+
+      <input type="hidden" id="claim-grade">
+      <input type="hidden" id="claim-prize">
+
+      <div class="form-group">
+        <label for="input-name">이름 <span style="color:#ff6464">*</span></label>
+        <input type="text" id="input-name" placeholder="이름을 입력하세요 (2자 이상)">
+        <div class="form-error" id="error-name">이름을 2자 이상 입력해주세요.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-phone">연락처 <span style="color:#ff6464">*</span></label>
+        <input type="tel" id="input-phone" placeholder="010-0000-0000">
+        <div class="form-error" id="error-phone">올바른 연락처 형식을 입력해주세요. (예: 010-1234-5678)</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">경품 신청하기</button>
+    </form>
+
+    <!-- 제출 완료 메시지 -->
+    <div class="claim-complete" id="claim-complete">
+      <div class="complete-icon">✅</div>
+      <p>경품 신청이 완료되었습니다!<br>담당자가 연락드릴 예정입니다.</p>
+    </div>
+
+    <!-- 다시 던지기 버튼 -->
+    <button class="retry-btn" id="retry-btn">↩ 다시 던지기</button>
+
+  </div>
+
+  <!-- 어드민 링크 -->
+  <div class="admin-link">
+    <a href="/admin">관리자</a>
+  </div>
+
+  <script src="/js/game.js"></script>
+</body>
+</html>
